@@ -134,8 +134,10 @@ footer .big { font: 400 clamp(2.4rem, 5vw, 4.5rem)/1.1 var(--font-display); }
   .btn, .badge { transition: none; }
 }
 
-.credit { grid-column: 1 / -1; font-size: 0.875rem; }
-.credit a { display: inline-block; padding-block: 12px; }
+.credit { grid-column: 1 / -1; justify-self: center; display: flex; align-items: center; gap: 16px; margin-top: 24px; font-size: 1.125rem; text-decoration: none; }
+.credit img { width: 64px; height: 64px; flex: none; border-radius: 50%; }
+.credit b { display: block; }
+.credit:hover .badge { background: var(--color-amber); color: var(--color-night); }
 @media (max-width: 760px) {
   .hero { align-items: end; }
   .hero-copy { padding-block: 0 40px; gap: 16px; }
@@ -149,4 +151,6 @@ footer .big { font: 400 clamp(2.4rem, 5vw, 4.5rem)/1.1 var(--font-display); }
   .sufra img { object-position: 50% 47%; }
   .sufra-copy, .place-copy { gap: 16px; padding: 32px var(--gutter) 40px; }
   .contact { grid-template-columns: minmax(0, 1fr); }
+  .credit { flex-direction: column; gap: 12px; text-align: center; }
+  .credit img { width: 88px; height: 88px; }
 }
