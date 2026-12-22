@@ -16,6 +16,14 @@ fetch('prices.json', { cache: 'no-cache' }).then((r) => r.json()).then((prices) 
   });
 }).catch(() => {}); // بلا أسعار المنيو بيضل شغّال
 
+// ---------- وجبات اللقن: ربع دورة مرة وحدة أول ما تطلع ----------
+const turn = new IntersectionObserver((seen) => seen.forEach((e) => {
+  if (!e.isIntersecting) return;
+  e.target.classList.remove('wait');
+  turn.unobserve(e.target);
+}), { threshold: 0.35 });
+document.querySelectorAll('.rim').forEach((rim) => { rim.classList.add('wait'); turn.observe(rim); });
+
 // ---------- النار حوالين الصينية ----------
 const hero = document.querySelector('.hero');
 const canvas = hero.querySelector('canvas');
