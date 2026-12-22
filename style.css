@@ -136,19 +136,10 @@ footer .big { font: 400 clamp(2.4rem, 5vw, 4.5rem)/1.1 var(--font-display); }
   .tray { left: 50%; top: 35%; width: min(94vw, 48svh); padding: min(5vw, 2.6svh); translate: -50% -50%; }
   .dish, .dish:nth-child(-n+3) { grid-column: span 6; }
   .dish:first-child { grid-column: 1 / -1; }
-  footer .wrap { grid-template-columns: minmax(0, 1fr); }
-  /* نص صورة ونص كلام، ومعكوسين حتى ما تلزق الصورتين ببعض */
-  .sufra { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); }
-  .place { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); }
-  .sufra img { height: 100%; min-height: 84vw; }
-  /* شريط ليل فوق الصورة حتى يبيّن اسم المطعم كامل عاليافطة */
-  .place img { min-height: 72vw; padding-top: 11vw; background: var(--color-night); object-position: 78% 50%; }
-  .sufra-copy, .place-copy { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 24px 12px 24px 12px; }
-  .sufra-copy { padding-inline-start: var(--gutter); }
-  .place-copy { padding-inline-end: var(--gutter); }
-  .sufra h2, .place h2 { font-size: clamp(1.4rem, 7.2vw, 3rem); text-wrap: wrap; }
-  .sufra .lead, .place .lead { font-size: 0.95rem; line-height: 1.6; }
-  .place .btn { min-height: 48px; padding: 8px 12px; gap: 4px; font-size: 0.875rem; }
+  .sufra, .place, footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  /* القسمين تحت بعض: صورة بنص ارتفاع، وكلامها تحتها حتى ما تلزق الصورتين ببعض */
+  .sufra img, .place img { order: -1; height: auto; aspect-ratio: 16 / 9; }
+  .sufra img { object-position: 50% 47%; }
+  .sufra-copy, .place-copy { gap: 16px; padding: 32px var(--gutter) 40px; }
   .contact { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 350px) { .place .btn .icon { display: none; } }
