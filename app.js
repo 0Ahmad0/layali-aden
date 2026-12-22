@@ -84,7 +84,7 @@ function frame(now) {
   const dt = Math.min((now - last) / 1000, 0.05), dy = scrollY - lastY;
   last = now; lastY = scrollY; time += dt;
   heat += (Math.min(Math.abs(dy) / 40, 1) - heat) * 0.08;
-  spin += dt * 5 + dy * 0.18;
+  spin += dt * 12 + dy * 0.18;
   draw();
   raf = requestAnimationFrame(frame);
 }
