@@ -64,8 +64,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero h1 span { display: block; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 .actions a:last-child { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; text-underline-offset: 6px; }
-.pause { position: absolute; bottom: 16px; left: var(--gutter); min-height: 44px; padding: 4px 16px; border: 0; border-radius: 999px; background: var(--color-night); font-size: 0.875rem; }
-.pause:hover { background: var(--color-ember-deep); }
 
 /* ---------- الصينية: اختيار الأكل ---------- */
 .menu { background: var(--color-ember); padding-top: var(--section); }
@@ -113,10 +111,9 @@ footer .big { font: 400 clamp(2.4rem, 5vw, 4.5rem)/1.1 var(--font-display); }
 
 @media (max-width: 760px) {
   .hero { align-items: end; }
-  .hero-copy { padding-block: 0 76px; gap: 16px; }
+  .hero-copy { padding-block: 0 40px; gap: 16px; }
   .hero h1 { font-size: clamp(3.3rem, 17.5vw, 6rem); }
   .tray { left: 50%; top: 35%; width: min(94vw, 48svh); translate: -50% -50%; }
-  .pause { bottom: 14px; }
   .dish, .dish:nth-child(-n+2) { grid-column: span 6; }
   .dish:first-child { grid-column: 1 / -1; }
   .dish:last-child { grid-column: 1 / -1; }

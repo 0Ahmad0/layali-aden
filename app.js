@@ -15,7 +15,6 @@ const hero = document.querySelector('.hero');
 const canvas = hero.querySelector('canvas');
 const tray = hero.querySelector('.tray');
 const trayImg = tray.querySelector('img');
-const pause = hero.querySelector('.pause');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 const FRAG = `precision highp float;
@@ -62,7 +61,7 @@ if (gl) {
   }
 }
 
-let time = 4, last = 0, heat = 0, spin = 0, lastY = scrollY, visible = true, paused = still.matches, raf = 0;
+let time = 4, last = 0, heat = 0, spin = 0, lastY = scrollY, visible = true, raf = 0;
 
 function resize() {
   // نص الدقة بيكفي للنار وبيخفف عالموبايل
@@ -91,11 +90,8 @@ function frame(now) {
 }
 function sync() {
   cancelAnimationFrame(raf);
-  if (visible && !paused) { last = performance.now(); lastY = scrollY; raf = requestAnimationFrame(frame); }
-  pause.textContent = paused ? 'شغّل الحركة' : 'وقّف الحركة';
+  if (visible && !still.matches) { last = performance.now(); lastY = scrollY; raf = requestAnimationFrame(frame); }
 }
-pause.hidden = false;
-pause.onclick = () => { paused = !paused; sync(); };
-still.addEventListener('change', () => { paused = still.matches; sync(); });
+still.addEventListener('change', sync);
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(hero);
 new ResizeObserver(resize).observe(hero);
