@@ -70,9 +70,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .menu-head { display: grid; gap: 16px; }
 .dishes { list-style: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(44px, 6vw, 88px) var(--gap); padding-block: clamp(44px, 6vw, 84px); }
 .dish { grid-column: span 3; display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; }
-.dish:nth-child(-n+2) { grid-column: span 6; }
+.dish:nth-child(-n+3) { grid-column: span 4; }
 .dish img { width: min(100%, 300px); aspect-ratio: 1; }
-.dish:nth-child(-n+2) img { width: min(100%, 440px); }
+.dish:nth-child(-n+3) img { width: min(100%, 380px); }
 .dish h3 { font-size: var(--text-dish); margin-top: 12px; }
 .price { font: 400 1.75rem/1.2 var(--font-display); color: var(--color-amber-hot); }
 .dish .price { order: 1; }
@@ -99,6 +99,7 @@ footer .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7f
 .contact { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 40px; }
 .contact a { display: flex; align-items: center; gap: 16px; min-height: 64px; text-decoration: none; }
 .contact b { display: block; width: fit-content; font-weight: 700; font-size: 1.1rem; }
+.credit { grid-column: 1 / -1; font-size: 0.8125rem; }
 .badge { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 50%; background: var(--color-ember-deep); color: var(--color-amber); transition: background-color 160ms, color 160ms; }
 .badge .icon { width: 30px; height: 30px; }
 .contact a:hover .badge { background: var(--color-amber); color: var(--color-night); }
@@ -121,10 +122,8 @@ footer .big { font: 400 clamp(2.4rem, 5vw, 4.5rem)/1.1 var(--font-display); }
   .hero-copy { padding-block: 0 40px; gap: 16px; }
   .hero h1 { font-size: clamp(3.3rem, 17.5vw, 6rem); }
   .tray { left: 50%; top: 35%; width: min(94vw, 48svh); translate: -50% -50%; }
-  .dish, .dish:nth-child(-n+2) { grid-column: span 6; }
+  .dish, .dish:nth-child(-n+3) { grid-column: span 6; }
   .dish:first-child { grid-column: 1 / -1; }
-  .dish:last-child { grid-column: 1 / -1; }
-  .dish:last-child img { width: 60%; }
   .sufra, .place .wrap, footer .wrap { grid-template-columns: minmax(0, 1fr); }
   .sufra img { height: 115vw; }
   .sufra-copy { padding-inline: var(--gutter); }
