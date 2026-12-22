@@ -39,16 +39,17 @@ async function open() {
     sha = file.sha;
     const prices = decode(file.content);
     // الأصناف بتنقرا من صفحة الموقع نفسها، فما في لائحة تانية لازم تتحدّث
-    const dishes = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('.dish');
+    const dishes = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('[data-price]');
     $('rows').replaceChildren(...[...dishes].map((li) => {
+      const dish = li.closest('.dish'), size = li === dish ? '' : ` (${li.textContent})`;
       const label = document.createElement('label'), img = new Image(64, 64), input = document.createElement('input');
-      img.src = li.querySelector('img').getAttribute('src');
+      img.src = dish.querySelector('img').getAttribute('src');
       img.alt = '';
-      input.name = li.dataset.dish;
-      input.value = prices[li.dataset.dish] || '';
+      input.name = li.dataset.price;
+      input.value = prices[li.dataset.price] || '';
       input.maxLength = 40;
       input.autocomplete = 'off';
-      label.append(img, li.querySelector('h3').textContent, input);
+      label.append(img, dish.querySelector('h3').textContent + size, input);
       return label;
     }));
     say('');

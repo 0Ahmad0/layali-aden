@@ -1,7 +1,7 @@
 // ---------- الأسعار: بتتعدّل من admin.html ----------
 fetch('prices.json', { cache: 'no-cache' }).then((r) => r.json()).then((prices) => {
-  document.querySelectorAll('.dish').forEach((li) => {
-    const price = prices[li.dataset.dish];
+  document.querySelectorAll('[data-price]').forEach((li) => {
+    const price = prices[li.dataset.price];
     if (!price) return;
     const p = document.createElement('p');
     p.className = 'price';

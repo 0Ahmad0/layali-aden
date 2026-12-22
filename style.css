@@ -75,7 +75,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dish:nth-child(-n+3) img { width: min(100%, 380px); }
 .dish h3 { font-size: var(--text-dish); margin-top: 12px; }
 .price { font: 400 1.75rem/1.2 var(--font-display); color: var(--color-amber-hot); }
-.dish .price { order: 1; }
+.sizes { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sizes li { display: grid; align-content: center; min-height: 44px; padding: 4px 16px; border-radius: 16px; background: var(--color-ember-deep); font-weight: 700; }
+.sizes .price { font-size: 1.5rem; }
 
 /* ---------- السفرة ---------- */
 .sufra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
