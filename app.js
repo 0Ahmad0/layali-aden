@@ -6,6 +6,12 @@ fetch('prices.json', { cache: 'no-cache' }).then((r) => r.json()).then((prices) 
     const p = document.createElement('p');
     p.className = 'price';
     p.textContent = price;
+    // رقم لحاله بياخد اسم العملة؛ وإذا الأدمن كتب كلام متل «حسب الوزن» بيضل متل ما هو
+    if (/^[\d٠-٩.,٬٫\s]+$/.test(price)) {
+      const unit = document.createElement('small');
+      unit.textContent = 'ليرة سورية جديدة';
+      p.append(' ', unit);
+    }
     li.append(p);
   });
 }).catch(() => {}); // بلا أسعار المنيو بيضل شغّال
