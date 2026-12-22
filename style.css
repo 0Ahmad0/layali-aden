@@ -129,6 +129,8 @@ footer .big { font: 400 clamp(2.4rem, 5vw, 4.5rem)/1.1 var(--font-display); }
   .btn, .badge { transition: none; }
 }
 
+.credit { grid-column: 1 / -1; font-size: 0.875rem; }
+.credit a { display: inline-block; padding-block: 12px; }
 @media (max-width: 760px) {
   .hero { align-items: end; }
   .hero-copy { padding-block: 0 40px; gap: 16px; }
