@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>أسعار مندي ليالي عدن</title>
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.admin { max-width: 620px; padding-block: 32px 64px; display: grid; gap: 24px; }
+.admin h1 { font-size: clamp(2.4rem, 8vw, 3.5rem); }
+.admin form, .admin ol { display: grid; gap: 16px; margin: 0; }
+.admin ol { padding-inline-start: 24px; }
+.admin label { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: 16px; font-weight: 700; }
+.admin .key { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.admin input { width: 100%; min-height: 52px; padding: 8px 16px; border: 2px solid var(--color-ember); border-radius: 12px; background: var(--color-cream); color: var(--color-night); font: 700 1rem var(--font-body); }
+.admin .btn:disabled { background: var(--color-ember-deep); color: var(--color-cream); cursor: wait; }
+.admin .link { min-height: 44px; border: 0; background: none; text-decoration: underline; text-underline-offset: 6px; }
+#msg { min-height: 1.7em; font-weight: 700; color: var(--color-amber-hot); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="wrap admin">
+  <h1>أسعار المنيو</h1>
+
+  <form id="login" hidden>
+    <p>أول مرة على هالجهاز؟ بدك مفتاح دخول من GitHub:</p>
+    <ol>
+      <li><a href="https://github.com/settings/personal-access-tokens/new?name=layali-aden-prices&contents=write" target="_blank" rel="noopener">افتح صفحة المفتاح</a> من حساب صاحب الموقع.</li>
+      <li>من Repository access اختار Only select repositories، وبعدها layali-aden بس.</li>
+      <li>من Permissions اختار Contents وخليها Read and write.</li>
+      <li>اكبس Generate token وانسخ المفتاح لهون.</li>
+    </ol>
+    <label class="key">مفتاح الدخول<input id="token" type="password" autocomplete="current-password" dir="ltr" required></label>
+    <button class="btn">دخول</button>
+  </form>
+
+  <form id="editor" hidden>
+    <p>اكتب السعر متل ما بدك يبيّن للزبون. إذا تركته فاضي ما بيبيّن شي.</p>
+    <div id="rows" style="display:grid;gap:16px"></div>
+    <button class="btn">احفظ الأسعار</button>
+    <button class="link" type="button" id="logout">طلّعني من هالجهاز</button>
+  </form>
+
+  <p id="msg" role="status"></p>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

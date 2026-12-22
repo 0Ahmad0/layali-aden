@@ -1,5 +1,5 @@
-/* Hallmark · shape: the spinning tray · genre: atmospheric · theme: custom · job: visit · idea: "Everything here is served on a round tray, so the round tray turns and burns through the whole page" · vibe: "night, fire, copper, Friday crowd, fast"
- * paper: oklch(17% 0.012 40) · accent: oklch(78% 0.15 68) · display: Lalezar · body: Alexandria · hero: the real lamb tray, cut round, ringed by live flames, turned by scroll · nav: wordmark and one action · footer: contact mast · imagery: the restaurant's own photographs · signature: the burning tray
+/* Hallmark · shape: the burning tray · genre: atmospheric · theme: custom · job: visit · idea: "Everything here is served on a round tray, so the round tray burns on the first screen and carries every dish" · vibe: "night, fire, copper, Friday crowd, fast"
+ * paper: oklch(17% 0.012 40) · accent: oklch(78% 0.15 68) · display: Lalezar · body: Alexandria · hero: the real lamb tray, cut round, ringed by live flames, that flare with scroll · nav: wordmark and one action · footer: contact mast · imagery: the restaurant's own photographs · signature: the burning tray
  * axes: dark/poster/warm · posture: flooded, colours from the restaurant's logo · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4 · weakest: R, dropped a second ayran section and the marquee so the tray stays the one loud thing */
 @font-face { font-family: "Lalezar"; src: url("fonts/lalezar-arabic.woff2") format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
@@ -58,7 +58,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* تعتيم خلف الشريط العلوي حتى ينقرا فوق اللهب */
 .hero::after { content: ""; position: absolute; inset: 0 0 auto; height: 190px; z-index: -2; background: linear-gradient(var(--color-night) 38%, transparent); }
 .tray { position: absolute; z-index: -1; left: calc(50% - min(50vw, 800px) - 5vw); top: 54%; width: min(54vw, 92svh, 900px); aspect-ratio: 1; translate: 0 -50%; }
-.tray img { width: 100%; will-change: transform; }
+.tray img { width: 100%; }
 .hero-copy { display: grid; gap: 24px; justify-items: start; padding-top: 72px; }
 .hero h1 { font-size: var(--text-hero); line-height: 1.02; }
 .hero h1 span { display: block; }
@@ -73,10 +73,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dishes { list-style: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(44px, 6vw, 88px) var(--gap); padding-block: clamp(44px, 6vw, 84px); }
 .dish { grid-column: span 3; display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; }
 .dish:nth-child(-n+2) { grid-column: span 6; }
-.dish img { width: min(100%, 300px); aspect-ratio: 1; transition: rotate 900ms var(--ease-out); }
+.dish img { width: min(100%, 300px); aspect-ratio: 1; }
 .dish:nth-child(-n+2) img { width: min(100%, 440px); }
 .dish h3 { font-size: var(--text-dish); margin-top: 12px; }
-.dish:hover img { rotate: 120deg; }
+.price { font: 400 1.75rem/1.2 var(--font-display); color: var(--color-amber-hot); }
+.dish .price { order: 1; }
 
 /* ---------- السفرة ---------- */
 .sufra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
@@ -94,21 +95,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .place-photo { width: 100%; aspect-ratio: 960 / 372; object-fit: cover; border-radius: 20px; }
 
 footer { padding-block: clamp(48px, 6vw, 88px); }
-footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px var(--gap); align-items: end; }
-footer ul { list-style: none; display: grid; gap: 4px; }
-footer li a { display: inline-flex; align-items: center; min-height: 44px; gap: 12px; text-underline-offset: 6px; }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px var(--gap); align-items: end; }
+.icon { fill: currentColor; width: 1.5em; height: 1.5em; flex: none; }
+.nav a:last-child, .actions a:last-child, .btn { gap: 8px; }
+.contact { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 40px; }
+.contact a { display: flex; align-items: center; gap: 16px; min-height: 64px; text-decoration: none; }
+.contact b { display: block; width: fit-content; font-weight: 700; font-size: 1.1rem; }
+.badge { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 50%; background: var(--color-ember-deep); color: var(--color-amber); transition: background-color 160ms, color 160ms; }
+.badge .icon { width: 30px; height: 30px; }
+.contact a:hover .badge { background: var(--color-amber); color: var(--color-night); }
 footer .big { font: 400 clamp(2.4rem, 5vw, 4.5rem)/1.1 var(--font-display); }
 
-/* الصحون بتتدحرج لجوّا مع السكرول، وبلا دعم أو مع تقليل الحركة بتضل ثابتة */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .dish img { animation: roll linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    @keyframes roll { from { transform: translateX(-90px) rotate(-200deg); } to { transform: none; } }
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .dish img { transition: none; }
+  .btn, .badge { transition: none; }
 }
 
 @media (max-width: 760px) {
@@ -124,4 +124,5 @@ footer .big { font: 400 clamp(2.4rem, 5vw, 4.5rem)/1.1 var(--font-display); }
   .sufra, .place .wrap, footer .wrap { grid-template-columns: minmax(0, 1fr); }
   .sufra img { height: 115vw; }
   .sufra-copy { padding-inline: var(--gutter); }
+  .contact { grid-template-columns: minmax(0, 1fr); }
 }

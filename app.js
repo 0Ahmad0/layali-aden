@@ -1,8 +1,19 @@
-// ---------- النار والصينية ----------
+// ---------- الأسعار: بتتعدّل من admin.html ----------
+fetch('prices.json', { cache: 'no-cache' }).then((r) => r.json()).then((prices) => {
+  document.querySelectorAll('.dish').forEach((li) => {
+    const price = prices[li.dataset.dish];
+    if (!price) return;
+    const p = document.createElement('p');
+    p.className = 'price';
+    p.textContent = price;
+    li.append(p);
+  });
+}).catch(() => {}); // بلا أسعار المنيو بيضل شغّال
+
+// ---------- النار حوالين الصينية ----------
 const hero = document.querySelector('.hero');
 const canvas = hero.querySelector('canvas');
 const tray = hero.querySelector('.tray');
-const trayImg = tray.querySelector('img');
 const pause = hero.querySelector('.pause');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -50,7 +61,7 @@ if (gl) {
   }
 }
 
-let time = 4, last = 0, heat = 0, spin = 0, lastY = scrollY, visible = true, paused = still.matches, raf = 0;
+let time = 4, last = 0, heat = 0, lastY = scrollY, visible = true, paused = still.matches, raf = 0;
 
 function resize() {
   // نص الدقة بيكفي للنار وبيخفف عالموبايل
@@ -59,7 +70,6 @@ function resize() {
   draw();
 }
 function draw() {
-  trayImg.style.transform = `rotate(${spin}deg)`;
   if (!uni) return;
   const H = hero.getBoundingClientRect(), T = tray.getBoundingClientRect(), s = canvas.width / H.width;
   gl.viewport(0, 0, canvas.width, canvas.height);
@@ -73,7 +83,6 @@ function frame(now) {
   const dt = Math.min((now - last) / 1000, 0.05), dy = scrollY - lastY;
   last = now; lastY = scrollY; time += dt;
   heat += (Math.min(Math.abs(dy) / 40, 1) - heat) * 0.08;
-  spin += dt * 5 + dy * 0.18;
   draw();
   raf = requestAnimationFrame(frame);
 }
