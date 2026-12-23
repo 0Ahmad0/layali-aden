@@ -16,7 +16,7 @@ fetch('prices.json', { cache: 'no-cache' }).then((r) => r.json()).then((prices) 
   });
 }).catch(() => {}); // بلا أسعار المنيو بيضل شغّال
 
-// ---------- وجبات اللقن: ربع دورة مرة وحدة أول ما تطلع ----------
+// ---------- وجبات اللقن: ربع دورة أول ما تطلع، للمتصفحات اللي ما بتدعم حركة السكرول بالـCSS ----------
 const turn = new IntersectionObserver((seen) => seen.forEach((e) => {
   if (!e.isIntersecting) return;
   e.target.classList.remove('wait');
@@ -75,7 +75,7 @@ if (gl) {
   }
 }
 
-let time = 4, last = 0, heat = 0, spin = 0, lastY = scrollY, visible = true, raf = 0;
+let time = 4, last = 0, heat = 0, spin = 0, drop = 0, lastY = scrollY, visible = true, raf = 0;
 
 function resize() {
   // نص الدقة بيكفي للنار وبيخفف عالموبايل
@@ -85,6 +85,7 @@ function resize() {
 }
 function draw() {
   trayImg.style.transform = `rotate(${spin}deg)`;
+  tray.style.setProperty('--drop', `${drop}px`);
   if (!uni) return;
   const H = hero.getBoundingClientRect(), T = tray.getBoundingClientRect(), s = canvas.width / H.width;
   gl.viewport(0, 0, canvas.width, canvas.height);
@@ -98,7 +99,10 @@ function frame(now) {
   const dt = Math.min((now - last) / 1000, 0.05), dy = scrollY - lastY;
   last = now; lastY = scrollY; time += dt;
   heat += (Math.min(Math.abs(dy) / 40, 1) - heat) * 0.08;
-  spin += dt * 12 + dy * 0.18;
+  // الصينية بتلحق السكرول بنعومة: بتنزل وبتلف سوا. عالموبايل النزلة أقصر حتى ما تغطي الكلام
+  const step = (scrollY * (innerWidth > 760 ? 0.45 : 0.16) - drop) * (1 - Math.exp(-dt * 9));
+  drop += step;
+  spin += dt * 12 + step * (innerWidth > 760 ? 0.35 : 0.9);
   draw();
   raf = requestAnimationFrame(frame);
 }

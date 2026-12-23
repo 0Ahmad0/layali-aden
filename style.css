@@ -67,7 +67,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     radial-gradient(closest-side, transparent 89%, var(--steel-lo) 89.6%, transparent 91.5%, transparent 95%, var(--steel-lo) 96%, var(--steel-hi) 97%, transparent 98.4%, var(--steel-lo) 100%),
     conic-gradient(from 20deg, var(--steel), var(--steel-hi) 7%, var(--steel) 13%, var(--steel-lo) 22%, var(--steel-ember) 30%, var(--steel) 37%, var(--steel-hi) 44%, var(--steel) 50%, var(--steel-lo) 60%, var(--steel-ember) 69%, var(--steel) 76%, var(--steel-hi) 84%, var(--steel-lo) 93%, var(--steel)); }
 .tray::after, .rim::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, transparent 76%, color-mix(in oklab, var(--color-night) 62%, transparent) 89%, transparent 89.6%); }
-.tray { position: absolute; z-index: -1; left: max(4vw, calc(50% - 820px)); top: 54%; width: min(43vw, 79svh, 850px); translate: 0 -50%; padding: min(2.3vw, 4.2svh, 45px); }
+.tray { position: absolute; z-index: -1; left: max(4vw, calc(50% - 820px)); top: 54%; width: min(43vw, 79svh, 850px); translate: 0 calc(-50% + var(--drop, 0px)); padding: min(2.3vw, 4.2svh, 45px); }
 .tray img, .rim img { display: block; width: 100%; }
 .hero-copy { display: grid; gap: 24px; justify-items: start; padding-top: 72px; }
 .hero h1 { font-size: var(--text-hero); line-height: 1.02; }
@@ -76,15 +76,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .actions a:last-child { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; text-underline-offset: 6px; }
 
 /* ---------- الصينية: اختيار الأكل ---------- */
-.menu { background: var(--color-ember); padding-top: var(--section); }
+.menu { overflow-x: clip; background: var(--color-ember); padding-top: var(--section); }
 .menu-head { display: grid; gap: 16px; }
 .dishes { list-style: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(44px, 6vw, 88px) var(--gap); padding-block: clamp(44px, 6vw, 84px); }
-.dish { grid-column: span 3; display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; }
-.dish:nth-child(-n+3) { grid-column: span 4; }
+.dish { grid-column: span 4; display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; }
+.dish:nth-child(-n+2) { grid-column: span 6; }
 .dish > img, .photo img, .rim { width: min(100%, 300px); aspect-ratio: 1; }
 .rim { position: relative; padding: 5.4%; }
 .dish .photo { display: grid; justify-items: center; width: 100%; }
-.dish:nth-child(-n+3) .rim { width: min(100%, 380px); }
+.dish:nth-child(-n+2) .rim { width: min(100%, 380px); }
 .dish h3 { font-size: var(--text-dish); margin-top: 12px; }
 .price { font: 400 1.75rem/1.2 var(--font-display); color: var(--color-amber-hot); }
 .price small { display: block; font: 500 0.8rem/1.4 var(--font-body); color: var(--color-cream); white-space: nowrap; }
@@ -120,14 +120,28 @@ footer .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7f
 footer .big { width: fit-content; font: 400 clamp(2.4rem, 5vw, 4.5rem)/1.1 var(--font-display); }
 footer .big img { display: block; width: clamp(112px, 12vw, 168px); height: auto; margin: 0 auto 16px; }
 
-/* ظهور هادي للصحون: بيستقر الصحن أول ما يدخل الشاشة وما بيرجع يتحرك */
+/* من وين بيجي الصحن: 1 يمين، -1 شمال، 0 من فوق */
+.dish { --from: 0; }
+.dish:is(:nth-child(1), :nth-child(3), :nth-child(6)) { --from: 1; }
+.dish:is(:nth-child(2), :nth-child(5), :nth-child(8)) { --from: -1; }
+
 @media (prefers-reduced-motion: no-preference) {
+  /* أول ما يفتح الموقع: الصينية بتتدحرج من الجنب ونارها معها. الدورة على قد المسافة متل دولاب حقيقي */
+  .tray { animation: roll-in 1.7s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+  .tray img { animation: roll 1.7s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; --roll: -149deg; }
+  @keyframes roll-in { from { transform: translateX(-130%); } }
+  @keyframes roll { from { rotate: var(--roll, 80deg); } }
   /* وجبات اللقن: ربع دورة وحدة أول ما يطلع الصحن (app.js بيشيل wait) */
   .rim img { transition: transform 1.8s cubic-bezier(0.22, 0.8, 0.3, 1); }
   .rim.wait img { transform: rotate(-90deg); }
   @supports (animation-timeline: view()) {
-    .dish > img, .photo img { animation: settle ease-out both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-    @keyframes settle { from { opacity: 0.2; transform: translateY(24px) scale(0.94) rotate(-10deg); } to { opacity: 1; transform: none; } }
+    /* الصحون مربوطة بالسكرول نفسه: بتلف وبتنزل لمحلها، وبتوقف لما توقف الإيد */
+    .rim, .dish > img, .photo img { animation: arrive ease-out both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    .rim img { --roll: calc(80deg + min(0, var(--from)) * 160deg); }
+    .rim.wait img, .rim img { transform: none; transition: none; animation: roll ease-out both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    .dish > img, .photo img { --roll: calc(var(--from) * 14deg); animation-name: arrive, roll; }
+    .dish[data-price="salad"] > img { --roll: 80deg; }
+    @keyframes arrive { from { translate: calc(var(--from) * 70%) -56px; } }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -143,9 +157,11 @@ footer .big img { display: block; width: clamp(112px, 12vw, 168px); height: auto
   .hero { align-items: end; }
   .hero-copy { padding-block: 0 40px; gap: 16px; }
   .hero h1 { font-size: clamp(3.3rem, 17.5vw, 6rem); }
-  .tray { left: 50%; top: 35%; width: min(94vw, 48svh); padding: min(5vw, 2.6svh); translate: -50% -50%; }
-  .dish, .dish:nth-child(-n+3) { grid-column: span 6; }
-  .dish:first-child { grid-column: 1 / -1; }
+  .tray { left: 50%; top: 35%; width: min(94vw, 48svh); padding: min(5vw, 2.6svh); translate: -50% calc(-50% + var(--drop, 0px)); }
+  .dish { grid-column: span 6; }
+  .dish:nth-child(-n+2) { grid-column: 1 / -1; }
+  .dish:nth-child(odd) { --from: 1; }
+  .dish:nth-child(even) { --from: -1; }
   .sufra, .place, footer .wrap { grid-template-columns: minmax(0, 1fr); }
   /* القسمين تحت بعض: صورة بنص ارتفاع، وكلامها تحتها حتى ما تلزق الصورتين ببعض */
   .sufra img, .place img { order: -1; height: auto; aspect-ratio: 16 / 9; }
